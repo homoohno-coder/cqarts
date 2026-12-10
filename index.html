@@ -136,7 +136,7 @@
 <main class="stage" id="stage">
   <header class="top"><a class="brand" href="./">Christina Quarles</a><nav aria-label="Main menu"><a href="design-study/#works">Gallery</a><a href="design-study/#exhibitions">Exhibitions</a><a href="design-study/#about">About</a><a href="design-study/cv-archive/">CV &amp; Archive</a><a href="design-study/#contact">Contact</a></nav></header>
   <div class="hero" role="img" aria-label="Paintings by Christina Quarles"></div>
-  <video class="loop" id="ambient" muted playsinline loop preload="none" poster="media/art-still.jpg" data-src="media/art-loop-1080.mp4" data-src-hd="media/art-loop-1440.mp4" aria-hidden="true"></video>
+  <video class="loop" id="ambient" muted playsinline webkit-playsinline autoplay loop preload="auto" poster="media/art-still.jpg" data-src="media/art-loop-1080.mp4" data-src-hd="media/art-loop-1440.mp4" aria-hidden="true"></video>
   <div class="vignette"></div><div class="grain"></div>
   <div class="center">
     <a class="name" id="enter" href="design-study/" aria-label="Enter the Christina Quarles site"><span>Christina</span><span>Quarles</span></a>
@@ -166,27 +166,35 @@
   document.querySelector('.enter').addEventListener('click', () => a.click());
   document.querySelector('.enter').style.cursor = 'pointer';
 
-  // Looping painting video (her paintings only): loads after first paint, respects reduced motion, can be paused.
+  // Looping painting video (her paintings only): starts right away, respects reduced motion, can be paused.
   const stage = document.getElementById('stage'), ambient = document.getElementById('ambient'), motion = document.querySelector('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  ambient.muted = true; ambient.defaultMuted = true; ambient.setAttribute('muted', '');
   let paused = false;
+  const label = () => { motion.textContent = (!paused && !ambient.paused) ? 'Pause motion' : 'Play motion'; };
   function ambience() {
-    if (paused || reduced.matches) { ambient.pause(); return; }
+    if (paused || reduced.matches) { ambient.pause(); label(); return; }
     if (!ambient.getAttribute('src')) {
-      // 1440p only where the screen needs it (big iPads, 1440p and 4K monitors); 1080p everywhere else.
-      const px = Math.max(screen.width, screen.height) * (devicePixelRatio || 1);
-      ambient.src = px > 2200 ? ambient.dataset.srcHd : ambient.dataset.src;
+      // Phones always get the 1080p loop; the 1440p loop is only for big screens (large iPads, 1440p and 4K monitors).
+      const side = Math.max(screen.width, screen.height), px = side * (devicePixelRatio || 1);
+      ambient.src = side >= 1200 && px > 2200 ? ambient.dataset.srcHd : ambient.dataset.src;
+      ambient.load();
     }
-    ambient.play().catch(() => {
-      // Some phones (Low Power Mode) refuse autoplay. The still keeps a slow pan, and the first tap starts the video.
-      addEventListener('touchstart', () => { if (!paused) ambient.play().catch(() => {}); }, { once: true, passive: true });
-    });
+    const p = ambient.play();
+    if (p && p.catch) p.catch(() => label());
   }
-  ambient.addEventListener('playing', () => stage.classList.add('video-on'));
-  ambient.addEventListener('error', () => stage.classList.remove('video-on'));
+  // If the phone held autoplay back (for example Low Power Mode), the first touch or scroll starts it.
+  const nudge = () => { if (!paused && ambient.paused) ambience(); };
+  ['touchstart', 'pointerdown', 'scroll'].forEach(t => addEventListener(t, nudge, { passive: true }));
+  ambient.addEventListener('canplay', nudge);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nudge(); });
+  ambient.addEventListener('playing', () => { stage.classList.add('video-on'); label(); });
+  ambient.addEventListener('pause', label);
+  ambient.addEventListener('error', () => { stage.classList.remove('video-on'); label(); });
   reduced.addEventListener('change', ambience);
-  motion.addEventListener('click', () => { paused = !paused; motion.textContent = paused ? 'Play motion' : 'Pause motion'; ambience(); });
-  if (document.readyState === 'complete') ambience(); else addEventListener('load', ambience);
+  motion.addEventListener('click', () => { paused = !ambient.paused ? true : false; ambience(); });
+  label();
+  ambience();
 </script>
 </body>
 </html>

@@ -69,6 +69,36 @@ dialog button{background:#f4f2ec}
 /* Phones: a tighter header so the art comes up sooner; the full menu stays visible. */
 @media(max-width:720px){header.sitehead{gap:6px;padding:10px 5% 8px}header.sitehead .brand{font-size:18px}header.sitehead nav{gap:18px;font-size:13px}header.sitehead nav a{padding:6px 0}.notice{padding:6px 12px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feature img{height:auto;max-height:60vh;width:auto;max-width:90vw}.hero-works h1,.row1 h1{font-size:15px}}
 </style>
+<style id="phone-tidy">
+/* Phones: paintings keep their own shape (no empty bands), smaller headings, one sideways row of years that scrolls away under a solid menu bar. */
+@media(max-width:720px){
+  section{padding:28px 5%}
+  #works{padding-top:20px!important}
+  .section-head{padding-top:14px;margin-bottom:12px;gap:10px;align-items:center;flex-wrap:nowrap}
+  h2{font-size:22px}
+  .switch button{padding:7px 12px;font-size:11px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:8px 0;gap:6px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:0 0 auto;padding:6px 12px}
+  .year{margin:22px 0 10px!important;gap:10px}.year:first-child{margin-top:4px!important}
+  .year h3{font-size:22px}
+  header.sitehead{background:#fff;border-bottom:1px solid #e2e0d8!important}
+  .chips{position:static}
+  .mason:not(.list){display:block!important}
+  .mason:not(.list) .work{margin:0 0 22px!important}
+  .mason .work button{aspect-ratio:auto!important;display:block!important}
+  .mason .work button > img{height:auto!important}
+  .mason .work .art-fit{container-type:normal;height:auto;display:block}
+  .mason .work .art-window{width:min(100%,calc(70svh * var(--art-ratio)));margin:0 auto}
+  .mason .caption{min-height:0!important;padding-top:6px!important;font-size:11px!important}
+  .hero-works{padding:14px 5% 4px}
+  .feature-stage{height:auto!important;display:block}
+  .feature .feature-image{height:auto}
+  .feature .art-fit{container-type:normal;height:auto;display:block}
+  .feature .art-window{width:min(100%,calc(58svh * var(--art-ratio)));margin:0 auto}
+  .feature-meta{margin-top:10px}
+}
+</style>
 </head><body>
 <div class="notice">CHRISTINA QUARLES · UNOFFICIAL DESIGN STUDY · NOT THE ARTIST'S OFFICIAL SITE</div>
 <header class="sitehead"><a class="brand" href="/">Christina Quarles</a><nav aria-label="Main menu"><a href="/design-study/#works">Gallery</a><a href="/design-study/#exhibitions">Exhibitions</a><a href="/design-study/#about">About</a><a href="/design-study/cv-archive/">CV &amp; Archive</a><a href="/design-study/#contact">Contact</a></nav></header>
