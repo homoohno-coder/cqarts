@@ -13,7 +13,7 @@
   *{box-sizing:border-box;margin:0}
   html,body{height:100%;background:#0b0907;overflow:hidden}
   .stage{position:fixed;inset:0;overflow:hidden}
-  .hero{position:absolute;inset:0;background:url("media/gallery-still.jpg") center / cover no-repeat;
+  .hero{position:absolute;inset:0;background:url("media/art-still.jpg") center / cover no-repeat;
     animation:rise 2.4s var(--ease) both}
   @keyframes rise{from{opacity:0;filter:brightness(.4) blur(6px)}to{opacity:1;filter:none}}
   /* travelling light across the curved wall and polished floor */
@@ -107,7 +107,7 @@
 .top nav{display:flex;gap:26px;font:12px/1 Arial,Helvetica,sans-serif;white-space:nowrap}
 .top nav a{color:#fff;text-decoration:none;padding:.75rem 0}
 .top nav a:hover,.top nav a:focus-visible{text-decoration:underline;text-underline-offset:5px}
-/* Phones: the gallery footage fills the screen and keeps moving. */
+/* Phones: the painting footage fills the screen and keeps moving. */
 @media(max-width:700px){
   .top{flex-direction:column;align-items:flex-start;gap:2px;padding:max(.7rem,env(safe-area-inset-top)) 5% .2rem}
   .top nav{width:100%;justify-content:space-between;gap:12px;font-size:12px;overflow-x:auto;scrollbar-width:none}
@@ -118,7 +118,7 @@
 }
 @media(max-width:700px) and (orientation:portrait){
   .stage{display:block}
-  .hero{position:absolute;inset:0;width:auto;aspect-ratio:auto;background:url("media/gallery-still.jpg") center / cover no-repeat;animation:rise 2.4s var(--ease) both,drift 28s ease-in-out 2.4s infinite alternate}
+  .hero{position:absolute;inset:0;width:auto;aspect-ratio:auto;background:url("media/art-still.jpg") center / cover no-repeat;animation:rise 2.4s var(--ease) both,drift 28s ease-in-out 2.4s infinite alternate}
   .center{display:flex}
   .name{grid-row:auto;align-self:auto;margin:0}
   .enter{grid-row:auto;align-self:auto;margin:0}
@@ -126,7 +126,7 @@
   .stage.video-on .hero{display:block}
   .stage:after,.vignette{display:block}
 }
-/* Until the footage plays (or if a phone refuses autoplay), the still drifts slowly so the page never sits frozen. */
+/* Until the painting footage plays (or if a phone refuses autoplay), the still drifts slowly so the page never sits frozen. */
 .hero{animation:rise 2.4s var(--ease) both,drift 28s ease-in-out 2.4s infinite alternate}
 @keyframes drift{from{transform:scale(1.08) translateX(-4%)}to{transform:scale(1.08) translateX(4%)}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none}}
@@ -135,8 +135,8 @@
 <body>
 <main class="stage" id="stage">
   <header class="top"><a class="brand" href="./">Christina Quarles</a><nav aria-label="Main menu"><a href="design-study/#works">Gallery</a><a href="design-study/#exhibitions">Exhibitions</a><a href="design-study/#about">About</a><a href="design-study/cv-archive/">CV &amp; Archive</a><a href="design-study/#contact">Contact</a></nav></header>
-  <div class="hero" role="img" aria-label="Paintings by Christina Quarles in the gallery"></div>
-  <video class="loop" id="ambient" muted playsinline loop preload="none" poster="media/gallery-still.jpg" data-src="media/gallery-loop-1080.mp4" data-src-hd="media/gallery-loop-1440.mp4" aria-hidden="true"></video>
+  <div class="hero" role="img" aria-label="Paintings by Christina Quarles"></div>
+  <video class="loop" id="ambient" muted playsinline loop preload="none" poster="media/art-still.jpg" data-src="media/art-loop-1080.mp4" data-src-hd="media/art-loop-1440.mp4" aria-hidden="true"></video>
   <div class="vignette"></div><div class="grain"></div>
   <div class="center">
     <a class="name" id="enter" href="design-study/" aria-label="Enter the Christina Quarles site"><span>Christina</span><span>Quarles</span></a>
@@ -166,7 +166,7 @@
   document.querySelector('.enter').addEventListener('click', () => a.click());
   document.querySelector('.enter').style.cursor = 'pointer';
 
-  // Looping gallery video: loads after first paint, respects reduced motion, can be paused.
+  // Looping painting video (her paintings only): loads after first paint, respects reduced motion, can be paused.
   const stage = document.getElementById('stage'), ambient = document.getElementById('ambient'), motion = document.querySelector('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false;
