@@ -13,7 +13,7 @@
   *{box-sizing:border-box;margin:0}
   html,body{height:100%;background:#0b0907;overflow:hidden}
   .stage{position:fixed;inset:0;overflow:hidden}
-  .hero{position:absolute;inset:0;background:url("img/mural-wide.png") center / contain no-repeat;
+  .hero{position:absolute;inset:0;background:url("media/art-still.jpg") center / cover no-repeat;
     animation:rise 2.4s var(--ease) both}
   @keyframes rise{from{opacity:0;filter:brightness(.4) blur(6px)}to{opacity:1;filter:none}}
   /* travelling light across the curved wall and polished floor */
@@ -100,13 +100,44 @@
 @media(max-width:700px) and (orientation:portrait){.stage .loop{position:relative;grid-row:2;height:auto;aspect-ratio:16/9;object-fit:cover}.stage.video-on .hero{display:none}.stage:after{display:none}}
 @media(prefers-reduced-motion:reduce){.loop{display:none}}
 </style>
+<style>
+/* Same main menu as every other page, framed at the top right of the landing. */
+.top{border-bottom:1px solid rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(11,9,7,.55),rgba(11,9,7,0));padding-top:max(1rem,env(safe-area-inset-top))}
+.top .brand{font:400 15px/1 Arial,Helvetica,sans-serif;letter-spacing:-.2px;text-transform:none}
+.top nav{display:flex;gap:26px;font:12px/1 Arial,Helvetica,sans-serif;white-space:nowrap}
+.top nav a{color:#fff;text-decoration:none;padding:.75rem 0}
+.top nav a:hover,.top nav a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+/* Phones: the painting footage fills the screen and keeps moving. */
+@media(max-width:700px){
+  .top{flex-direction:column;align-items:flex-start;gap:2px;padding:max(.7rem,env(safe-area-inset-top)) 5% .2rem}
+  .top nav{width:100%;justify-content:space-between;gap:12px;font-size:12px;overflow-x:auto;scrollbar-width:none}
+  .top nav::-webkit-scrollbar{display:none}
+  .name{font-size:clamp(2.4rem,12vw,3.2rem)}
+  .enter{font-size:.7rem}
+  .foot{font-size:.6875rem;padding-bottom:max(.5rem,env(safe-area-inset-bottom))}
+}
+@media(max-width:700px) and (orientation:portrait){
+  .stage{display:block}
+  .hero{position:absolute;inset:0;width:auto;aspect-ratio:auto;background:url("media/art-still.jpg") center / cover no-repeat;animation:rise 2.4s var(--ease) both,drift 28s ease-in-out 2.4s infinite alternate}
+  .center{display:flex}
+  .name{grid-row:auto;align-self:auto;margin:0}
+  .enter{grid-row:auto;align-self:auto;margin:0}
+  .stage .loop{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+  .stage.video-on .hero{display:block}
+  .stage:after,.vignette{display:block}
+}
+/* Until the painting footage plays (or if a phone refuses autoplay), the still drifts slowly so the page never sits frozen. */
+.hero{animation:rise 2.4s var(--ease) both,drift 28s ease-in-out 2.4s infinite alternate}
+@keyframes drift{from{transform:scale(1.08) translateX(-4%)}to{transform:scale(1.08) translateX(4%)}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+</style>
 </head>
 <body>
 <main class="stage" id="stage">
-  <header class="top"><a class="brand" href="./">Christina Quarles</a><details><summary>Menu</summary><div class="menu"><img src="media/gallery-still.jpg" alt=""><nav aria-label="Site"><a href="design-study/#works">Gallery</a><a href="design-study/#exhibitions">Exhibitions</a><a href="design-study/#about">About the artist</a><a href="design-study/cv-archive/">CV &amp; Archive</a></nav></div></details></header>
-  <div class="hero" role="img" aria-label="Visitors in a circular gallery surrounded by large paintings by Christina Quarles"></div>
-  <video class="loop" id="ambient" muted playsinline loop preload="none" poster="media/gallery-still.jpg" data-src="media/gallery-loop.mp4" aria-hidden="true"></video>
-  <div class="sheen"></div><div class="floor"></div><div class="vignette"></div><div class="grain"></div>
+  <header class="top"><a class="brand" href="./">Christina Quarles</a><nav aria-label="Main menu"><a href="design-study/#works">Gallery</a><a href="design-study/#exhibitions">Exhibitions</a><a href="design-study/#about">About</a><a href="design-study/cv-archive/">CV &amp; Archive</a><a href="design-study/#contact">Contact</a></nav></header>
+  <div class="hero" role="img" aria-label="Paintings by Christina Quarles"></div>
+  <video class="loop" id="ambient" muted playsinline loop preload="none" poster="media/art-still.jpg" data-src="media/art-loop-1080.mp4" data-src-hd="media/art-loop-1440.mp4" aria-hidden="true"></video>
+  <div class="vignette"></div><div class="grain"></div>
   <div class="center">
     <a class="name" id="enter" href="design-study/" aria-label="Enter the Christina Quarles site"><span>Christina</span><span>Quarles</span></a>
     <div class="enter">Enter<i></i></div>
@@ -135,14 +166,21 @@
   document.querySelector('.enter').addEventListener('click', () => a.click());
   document.querySelector('.enter').style.cursor = 'pointer';
 
-  // Looping gallery video: loads after first paint, respects reduced motion, can be paused.
+  // Looping painting video (her paintings only): loads after first paint, respects reduced motion, can be paused.
   const stage = document.getElementById('stage'), ambient = document.getElementById('ambient'), motion = document.querySelector('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false;
   function ambience() {
     if (paused || reduced.matches) { ambient.pause(); return; }
-    if (!ambient.getAttribute('src')) ambient.src = ambient.dataset.src;
-    ambient.play().catch(() => { paused = true; motion.textContent = 'Play motion'; });
+    if (!ambient.getAttribute('src')) {
+      // 1440p only where the screen needs it (big iPads, 1440p and 4K monitors); 1080p everywhere else.
+      const px = Math.max(screen.width, screen.height) * (devicePixelRatio || 1);
+      ambient.src = px > 2200 ? ambient.dataset.srcHd : ambient.dataset.src;
+    }
+    ambient.play().catch(() => {
+      // Some phones (Low Power Mode) refuse autoplay. The still keeps a slow pan, and the first tap starts the video.
+      addEventListener('touchstart', () => { if (!paused) ambient.play().catch(() => {}); }, { once: true, passive: true });
+    });
   }
   ambient.addEventListener('playing', () => stage.classList.add('video-on'));
   ambient.addEventListener('error', () => stage.classList.remove('video-on'));
