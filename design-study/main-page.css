@@ -5,8 +5,6 @@
   --line: #98a5bc;
   --tile: #edf1f7;
   --cobalt: #233dac;
-  --blue-wash: #e8eeff;
-  --lavender-wash: #f0eef8;
   --muted-ink: #5f5261;
   color-scheme: light;
 }
@@ -32,8 +30,7 @@
 
 .section-head { padding-top: clamp(1.25rem, 3vw, 2.5rem); }
 .bio p { font: 500 clamp(1.9rem, 4vw, 4.25rem)/1.05 var(--display-type); }
-#contact { color: #f7f9fc; }
-#contact a { color: inherit; }
+#contact a, #contact h2 { color: var(--cobalt); }
 
 #works, #exhibitions, #about, #contact { scroll-margin-top: 6rem; }
 
@@ -103,16 +100,14 @@ header.sitehead nav a {
 #works .work img { mix-blend-mode: normal; filter: none; }
 #viewer button { background: transparent; }
 #viewer .stage img { mix-blend-mode: normal; }
-.bio { background: var(--lavender-wash); }
-#contact { background: var(--cobalt); }
+.bio, #contact { background: var(--paper); }
+#contact { border-top: 1px solid var(--line); }
 
 .switch .on, .chips .on {
   background: var(--cobalt);
   border-color: var(--cobalt);
   color: var(--paper);
 }
-
-#exhibitions { background: var(--blue-wash); }
 
 #exList {
   display: grid;
