@@ -1,11 +1,15 @@
 :root {
   --display-type: "Cormorant Garamond", Georgia, serif;
-  --paper: #1a1b1b;
-  --ink: #f2efe9;
-  --line: #515151;
-  --tile: #242525;
-  --muted-ink: #c6c2bb;
-  color-scheme: dark;
+  --paper: #fffaf0;
+  --ink: #28232d;
+  --line: #9a8594;
+  --tile: #f3eadc;
+  --cobalt: #233dac;
+  --blue-wash: #e8eeff;
+  --peach-wash: #ffe8df;
+  --yellow-wash: #ffecaa;
+  --muted-ink: #5f5261;
+  color-scheme: light;
 }
 
 .hero-works { padding-top: clamp(1rem, 2.4vw, 2.25rem); }
@@ -70,20 +74,24 @@ html, .notice, header.sitehead, .hero-works, #viewer, #viewer::backdrop {
   color: var(--ink);
 }
 
-header.sitehead .brand, header.sitehead nav a { color: var(--ink); }
-.notice { color: var(--muted-ink); }
+header.sitehead .brand, header.sitehead nav a { color: var(--cobalt); }
+.hero-works h1, .section-head h2, .works-link { color: var(--cobalt); }
+header.sitehead { border-bottom: 1px solid var(--line); }
+.notice { color: var(--ink); background: var(--yellow-wash); }
 #works .chips { background: var(--paper); }
 #works .work img { mix-blend-mode: normal; filter: none; }
 #viewer button { background: transparent; }
 #viewer .stage img { mix-blend-mode: normal; }
-.bio { background: var(--tile); }
-#contact { background: var(--paper); border-top: 1px solid var(--line); }
+.bio { background: var(--peach-wash); }
+#contact { background: var(--cobalt); }
 
 .switch .on, .chips .on {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--cobalt);
+  border-color: var(--cobalt);
   color: var(--paper);
 }
+
+#exhibitions { background: var(--blue-wash); }
 
 #exList {
   display: grid;
@@ -96,7 +104,7 @@ header.sitehead .brand, header.sitehead nav a { color: var(--ink); }
   min-width: 0;
   border: 0;
   padding: 0 0 1rem;
-  background: var(--tile);
+  background: var(--paper);
 }
 
 .ex-cover {
