@@ -189,7 +189,7 @@ header.sitehead nav a {
 #works .work .caption em,
 .feature-meta .caption em,
 #viewer #viewCap em {
-  color: var(--cobalt);
+  color: var(--ink);
   font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
   font-weight: 500;
 }
