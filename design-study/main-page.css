@@ -146,3 +146,21 @@ header.sitehead .brand, header.sitehead nav a { color: var(--ink); }
 @media (max-width: 420px) {
   #exList { grid-template-columns: minmax(0, 1fr); }
 }
+
+#works .work .caption,
+.feature-meta .caption,
+#viewer #viewCap {
+  color: var(--muted-ink);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+
+#works .work .caption em,
+.feature-meta .caption em,
+#viewer #viewCap em {
+  color: var(--ink);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-weight: 500;
+}
+
+.ex-caption p { font-size: .9375rem; }
