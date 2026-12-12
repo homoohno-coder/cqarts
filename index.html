@@ -131,6 +131,10 @@
 @keyframes drift{from{transform:scale(1.08) translateX(-4%)}to{transform:scale(1.08) translateX(4%)}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none}}
 </style>
+<style>
+/* Hi-res still (3200px) for large screens; 1600px version for phones and small tablets. */
+@media(max-width:900px){.hero{background-image:url("media/art-still-1600.jpg")}}
+</style>
 </head>
 <body>
 <main class="stage" id="stage">
