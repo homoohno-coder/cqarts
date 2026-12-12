@@ -96,7 +96,6 @@ footer { color: var(--ink); }
   width: min(100cqw, calc(100cqh * var(--art-ratio)));
   aspect-ratio: var(--art-ratio);
   overflow: hidden;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, .22), 0 3px 5px rgba(0, 0, 0, .1);
 }
 .feature .feature-image .art-window img, #viewer .art-window img {
   position: absolute;
