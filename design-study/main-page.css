@@ -16,7 +16,7 @@
 .hero-works .row1 { margin-bottom: 1.25rem; gap: .5rem 1rem; }
 
 .hero-works h1 {
-  font: 500 clamp(2rem, 4vw, 4rem)/1 var(--display-type);
+  font: 500 clamp(1.75rem, 2.8vw, 2.875rem)/1.05 var(--display-type);
   letter-spacing: -.035em;
 }
 
@@ -83,6 +83,25 @@ header.sitehead .brand, header.sitehead nav a { color: var(--cobalt); }
   color: var(--cobalt);
 }
 header.sitehead { border-bottom: 1px solid var(--line); }
+header.sitehead .brand { font-size: 1.125rem; letter-spacing: -.025em; }
+header.sitehead nav {
+  font-size: 1.0625rem;
+  gap: clamp(.85rem, 2vw, 1.75rem);
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+header.sitehead nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 720px) {
+  header.sitehead .brand { font-size: 1rem; }
+  header.sitehead nav { font-size: .9375rem; column-gap: 1rem; row-gap: 0; }
+  #works, #exhibitions, #about, #contact { scroll-margin-top: 9rem; }
+}
 .notice { color: var(--ink); background: var(--yellow-wash); }
 #works .chips { background: var(--paper); }
 #works .work img { mix-blend-mode: normal; filter: none; }
