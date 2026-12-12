@@ -40,3 +40,26 @@
   .hero-works .feature-stage { height: min(108vw, 59svh); }
   .hero-works .row1 { margin-bottom: .6rem; }
 }
+
+/* A visible mat gives landscape and portrait works the same outer frame. */
+#works .section-head h2 {
+  font-size: clamp(2.25rem, 4vw, 4rem);
+}
+
+#works .work button {
+  box-sizing: border-box;
+  aspect-ratio: 3 / 2;
+  padding: clamp(.45rem, 1.3vw, 1.2rem);
+  background: #f1eee8;
+  border: 1px solid #dfd9cf;
+}
+
+#works .work .art-window {
+  box-shadow: none;
+}
+
+#works .work .caption {
+  padding-top: .75rem;
+}
+
+#works .mason .work.wide { grid-column: auto; }
