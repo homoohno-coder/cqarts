@@ -83,7 +83,6 @@ header.sitehead .brand, header.sitehead nav a { color: var(--cobalt); }
   color: var(--cobalt);
 }
 header.sitehead { border-bottom: 1px solid var(--line); }
-header.sitehead .brand { font-size: 1.125rem; letter-spacing: -.025em; }
 header.sitehead nav {
   font-size: 1.0625rem;
   gap: clamp(.85rem, 2vw, 1.75rem);
@@ -98,7 +97,6 @@ header.sitehead nav a {
 }
 
 @media (max-width: 720px) {
-  header.sitehead .brand { font-size: 1rem; }
   header.sitehead nav { font-size: .9375rem; column-gap: 1rem; row-gap: 0; }
   #works, #exhibitions, #about, #contact { scroll-margin-top: 9rem; }
 }
