@@ -1,9 +1,10 @@
 :root {
   --display-type: "Cormorant Garamond", Georgia, serif;
-  --paper: #1e1a1c;
-  --ink: #f8f1e9;
-  --line: #62575a;
-  --tile: #322a2e;
+  --paper: #1a1b1b;
+  --ink: #f2efe9;
+  --line: #515151;
+  --tile: #242525;
+  --muted-ink: #c6c2bb;
   color-scheme: dark;
 }
 
@@ -54,8 +55,8 @@
   box-sizing: border-box;
   aspect-ratio: 3 / 2;
   padding: clamp(.45rem, 1.3vw, 1.2rem);
-  background: #382f32;
-  border: 1px solid #56484a;
+  background: var(--tile);
+  border: 0;
 }
 
 #works .work .caption {
@@ -70,22 +71,20 @@ html, .notice, header.sitehead, .hero-works, #viewer, #viewer::backdrop {
 }
 
 header.sitehead .brand, header.sitehead nav a { color: var(--ink); }
-.notice { color: #d8c8c4; }
-#works { background: #272022; }
-#works .chips { background: #272022; }
+.notice { color: var(--muted-ink); }
+#works .chips { background: var(--paper); }
 #works .work img { mix-blend-mode: normal; filter: none; }
 #viewer button { background: transparent; }
 #viewer .stage img { mix-blend-mode: normal; }
-.bio { background: #302721; }
-#contact { background: #201b17; }
+.bio { background: var(--tile); }
+#contact { background: var(--paper); border-top: 1px solid var(--line); }
 
 .switch .on, .chips .on {
-  background: #e9cdb9;
-  border-color: #e9cdb9;
-  color: #272022;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 
-#exhibitions { background: #20262b; }
 #exList {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -97,7 +96,7 @@ header.sitehead .brand, header.sitehead nav a { color: var(--ink); }
   min-width: 0;
   border: 0;
   padding: 0 0 1rem;
-  background: #293138;
+  background: var(--tile);
 }
 
 .ex-cover {
@@ -106,7 +105,7 @@ header.sitehead .brand, header.sitehead nav a { color: var(--ink); }
   aspect-ratio: 3 / 2;
   padding: 0;
   border: 0;
-  background: #343f48;
+  background: var(--tile);
 }
 
 .ex-cover img {
@@ -118,7 +117,7 @@ header.sitehead .brand, header.sitehead nav a { color: var(--ink); }
 
 .ex-caption, .ex-details { padding-inline: 1rem; }
 .ex-caption { padding-block: 1rem .75rem; }
-.ex-year, .ex-caption p { color: #dfd2c8; }
+.ex-year, .ex-caption p { color: var(--muted-ink); }
 .ex-year { font-size: .8rem; }
 #exList .ex-caption h3 {
   margin: .35rem 0;
