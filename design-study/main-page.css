@@ -7,7 +7,6 @@
   --cobalt: #233dac;
   --blue-wash: #e8eeff;
   --lavender-wash: #f0eef8;
-  --notice-wash: #e8eef9;
   --muted-ink: #5f5261;
   color-scheme: light;
 }
@@ -99,7 +98,7 @@ header.sitehead nav a {
   header.sitehead nav { font-size: 1rem; column-gap: 1rem; row-gap: 0; }
   #works, #exhibitions, #about, #contact { scroll-margin-top: 9rem; }
 }
-.notice { color: var(--ink); background: var(--notice-wash); }
+.notice { color: var(--muted-ink); }
 #works .chips { background: var(--paper); }
 #works .work img { mix-blend-mode: normal; filter: none; }
 #viewer button { background: transparent; }
