@@ -70,16 +70,16 @@ dialog button{background:#f4f2ec}
 /* Phones: a tighter header so the art comes up sooner; the full menu stays visible. */
 @media(max-width:720px){header.sitehead{gap:6px;padding:10px 5% 8px}header.sitehead .brand{font-size:18px}header.sitehead nav{gap:18px;font-size:13px}header.sitehead nav a{padding:6px 0}.notice{padding:6px 12px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feature img{height:auto;max-height:60vh;width:auto;max-width:90vw}.hero-works h1,.row1 h1{font-size:15px}}
 </style>
-<link rel="stylesheet" href="main-page.css?v=neutral-captions">
+<link rel="stylesheet" href="main-page.css?v=painting-first">
 </head><body>
 <div class="notice">CHRISTINA QUARLES · UNOFFICIAL DESIGN STUDY · NOT THE ARTIST'S OFFICIAL SITE</div>
 <header class="sitehead"><a class="brand" href="/">Christina Quarles</a><nav aria-label="Main menu"><a href="/design-study/#works">Gallery</a><a href="/design-study/#exhibitions">Exhibitions</a><a href="/design-study/#about">About</a><a href="/design-study/cv-archive/">CV &amp; Archive</a><a href="/design-study/#contact">Contact</a></nav></header>
 <main>
-<section class="hero-works" id="latest" aria-label="Selected work"><div class="row1"><h1>Selected paintings</h1><a class="works-link" href="#works">View all works <span aria-hidden="true">↓</span></a></div><div class="feature" id="feature">
+<section class="hero-works" id="latest" aria-label="Selected work"><div class="feature" id="feature">
   <div class="feature-stage"><button type="button" class="feature-image" id="featureImage" aria-haspopup="dialog" hidden></button></div>
-  <div class="feature-meta"><div class="caption" id="featureCaption" aria-live="polite"></div><div class="feature-controls" aria-label="Featured paintings"><button id="featurePrev" type="button">Previous</button><button id="featureNext" type="button">Next</button></div></div>
+  <div class="feature-meta"><div class="caption" id="featureCaption" aria-live="polite"></div><div class="feature-controls" aria-label="Featured paintings"><button id="featurePrev" type="button">Previous</button><button id="featureNext" type="button">Next</button><a class="works-link" href="#works">View all works <span aria-hidden="true">↓</span></a></div></div>
 </div></section>
-<section id="works" style="padding-top:44px"><div class="section-head"><h2>All works</h2><div class="switch"><button id="galleryToggle" class="on" aria-pressed="true">Gallery</button><button id="indexToggle" aria-pressed="false">Index</button></div></div>
+<section id="works" style="padding-top:44px"><div class="section-head"><h1>All works</h1><div class="switch"><button id="galleryToggle" class="on" aria-pressed="true">Gallery</button><button id="indexToggle" aria-pressed="false">Index</button></div></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by year"></div>
 <div id="worksGrid"></div>
 <noscript>Enable JavaScript to browse the gallery, or visit <a class="under" href="https://www.christinaquarles.com/" rel="noopener">the artist’s website</a>.</noscript>
