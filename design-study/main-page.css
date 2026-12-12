@@ -75,7 +75,13 @@ html, .notice, header.sitehead, .hero-works, #viewer, #viewer::backdrop {
 }
 
 header.sitehead .brand, header.sitehead nav a { color: var(--cobalt); }
-.hero-works h1, .section-head h2, .works-link { color: var(--cobalt); }
+.hero-works h1,
+.section-head h2,
+.works-link,
+#works .year h3,
+#exList .ex-caption h3 a {
+  color: var(--cobalt);
+}
 header.sitehead { border-bottom: 1px solid var(--line); }
 .notice { color: var(--ink); background: var(--yellow-wash); }
 #works .chips { background: var(--paper); }
@@ -166,7 +172,7 @@ header.sitehead { border-bottom: 1px solid var(--line); }
 #works .work .caption em,
 .feature-meta .caption em,
 #viewer #viewCap em {
-  color: var(--ink);
+  color: var(--cobalt);
   font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
   font-weight: 500;
 }
