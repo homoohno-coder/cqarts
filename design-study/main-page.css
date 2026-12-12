@@ -1,0 +1,91 @@
+:root {
+  --display-type: "Cormorant Garamond", Georgia, serif;
+}
+
+.gallery-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(30rem, 79svh, 70rem);
+  padding: clamp(2rem, 6vw, 6rem) 6%;
+  overflow: hidden;
+  color: #fffaf2;
+  background: #302c29;
+}
+
+.gallery-hero__image,
+.gallery-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-hero__image {
+  object-fit: cover;
+  object-position: 56% 52%;
+  z-index: -2;
+}
+
+.gallery-hero::after {
+  content: "";
+  background: linear-gradient(0deg, rgba(18, 14, 13, .86), transparent 68%);
+  z-index: -1;
+}
+
+.gallery-hero h1 {
+  margin: 0 0 .26em;
+  font: 400 clamp(4rem, 10vw, 11rem)/.84 var(--display-type);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.gallery-hero__content a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid currentColor;
+  font-size: .9rem;
+}
+
+.gallery-hero__content a:hover { color: #f7d9c5; }
+
+.gallery-hero__credit {
+  position: absolute;
+  right: 6%;
+  bottom: 1.4rem;
+  margin: 0;
+  font-size: .79rem;
+}
+
+.hero-works {
+  padding-top: clamp(3rem, 8vw, 8rem);
+}
+
+.hero-works h2,
+.section-head h2,
+#contact h2 {
+  font: 500 clamp(3rem, 7vw, 7rem)/.88 var(--display-type);
+  letter-spacing: -.04em;
+}
+
+.section-head { padding-top: clamp(1.25rem, 3vw, 2.5rem); }
+.bio { background: #efeae1; }
+.bio p { font: 500 clamp(1.9rem, 4vw, 4.25rem)/1.05 var(--display-type); }
+#contact { background: #241f1b; color: #fffaf2; }
+#contact a { color: inherit; }
+
+#works, #exhibitions, #about, #contact { scroll-margin-top: 6rem; }
+
+@media (max-width: 700px) {
+  .gallery-hero {
+    min-height: clamp(27rem, 73svh, 45rem);
+    padding: 2rem 5% 4rem;
+  }
+
+  .gallery-hero__image { object-position: 59% center; }
+  .gallery-hero h1 { font-size: clamp(3.6rem, 14vw, 6rem); max-width: 8ch; }
+  .gallery-hero__credit { left: 5%; right: 5%; bottom: 1rem; }
+}

@@ -1,0 +1,52 @@
+.stage .center {
+  inset: auto max(5vw, env(safe-area-inset-right)) max(4.7rem, calc(env(safe-area-inset-bottom) + 4rem)) auto;
+  z-index: 2;
+  padding: 0;
+  text-align: right;
+}
+
+.center::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8rem -9vw -5rem -12rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 65% 65%, rgba(11, 9, 7, .76), transparent 68%);
+}
+
+.center .name {
+  display: block;
+  padding: .3em .2em;
+  font-size: clamp(3.3rem, 7vw, 7rem);
+}
+
+.center .name:hover,
+.center .name:focus-visible {
+  letter-spacing: .02em;
+}
+
+.center .name:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: .4rem;
+}
+
+.name .enter {
+  margin-top: 1.4rem;
+  color: #fff;
+  letter-spacing: .21em;
+}
+
+@media (max-width: 700px) {
+  .stage .center { bottom: max(6rem, calc(env(safe-area-inset-bottom) + 5rem)); }
+  .center .name { font-size: clamp(2.85rem, 12vw, 4.4rem); }
+  .name .enter { margin-top: 1rem; }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .stage .hero { background-image: url("media/installation-loop-portrait.jpg"); }
+}
+
+@media (max-height: 420px) and (orientation: landscape) {
+  .stage .center { bottom: 3rem; }
+  .center .name { font-size: clamp(2.4rem, 10vh, 4rem); }
+}

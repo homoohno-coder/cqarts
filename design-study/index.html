@@ -65,6 +65,8 @@ dialog button{background:#f4f2ec}
 @media(max-width:720px){.mason,.mason.list{grid-template-columns:repeat(2,1fr)!important;gap:26px 14px!important}}
 </style>
 <link rel="stylesheet" href="gallery.css?v=uniform-artworks">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="main-page.css">
 <style id="sitehead-phone">
 /* Phones: a tighter header so the art comes up sooner; the full menu stays visible. */
 @media(max-width:720px){header.sitehead{gap:6px;padding:10px 5% 8px}header.sitehead .brand{font-size:18px}header.sitehead nav{gap:18px;font-size:13px}header.sitehead nav a{padding:6px 0}.notice{padding:6px 12px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feature img{height:auto;max-height:60vh;width:auto;max-width:90vw}.hero-works h1,.row1 h1{font-size:15px}}
@@ -73,7 +75,18 @@ dialog button{background:#f4f2ec}
 <div class="notice">CHRISTINA QUARLES · UNOFFICIAL DESIGN STUDY · NOT THE ARTIST'S OFFICIAL SITE</div>
 <header class="sitehead"><a class="brand" href="/">Christina Quarles</a><nav aria-label="Main menu"><a href="/design-study/#works">Gallery</a><a href="/design-study/#exhibitions">Exhibitions</a><a href="/design-study/#about">About</a><a href="/design-study/cv-archive/">CV &amp; Archive</a><a href="/design-study/#contact">Contact</a></nav></header>
 <main>
-<section class="hero-works" id="latest" aria-label="Selected work"><div class="row1"><h1>Selected paintings</h1></div><div class="feature" id="feature">
+<section class="gallery-hero" aria-labelledby="gallery-title">
+  <img class="gallery-hero__image" src="../media/kistefos-gallery.jpg"
+    srcset="../media/kistefos-gallery-small.jpg 960w, ../media/kistefos-gallery.jpg 2240w"
+    sizes="100vw" width="2240" height="1680" fetchpriority="high"
+    alt="A curved white passage opens onto Christina Quarles’s paintings at Kistefos Museum.">
+  <div class="gallery-hero__content">
+    <h1 id="gallery-title">Christina Quarles</h1>
+    <a href="#works">Explore the works <span aria-hidden="true">↓</span></a>
+  </div>
+  <p class="gallery-hero__credit"><cite>Living in the Wake</cite> · Kistefos Museum, 2025</p>
+</section>
+<section class="hero-works" id="latest" aria-label="Selected work"><div class="row1"><h2>Selected paintings</h2></div><div class="feature" id="feature">
   <div class="feature-stage"><button type="button" class="feature-image" id="featureImage" aria-haspopup="dialog" hidden></button></div>
   <div class="feature-meta"><div class="caption" id="featureCaption" aria-live="polite"></div><div class="feature-controls" aria-label="Featured paintings"><button id="featurePrev" type="button">Previous</button><button id="featureNext" type="button">Next</button></div></div>
 </div></section>

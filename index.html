@@ -131,16 +131,19 @@
 @keyframes drift{from{transform:scale(1.08) translateX(-4%)}to{transform:scale(1.08) translateX(4%)}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none}}
 </style>
+<link rel="stylesheet" href="intro-corner.css">
 </head>
 <body>
 <main class="stage" id="stage">
   <header class="top"><a class="brand" href="./">Christina Quarles</a><nav aria-label="Main menu"><a href="design-study/#works">Gallery</a><a href="design-study/#exhibitions">Exhibitions</a><a href="design-study/#about">About</a><a href="design-study/cv-archive/">CV &amp; Archive</a><a href="design-study/#contact">Contact</a></nav></header>
   <div class="hero" role="img" aria-label="Installation view of paintings by Christina Quarles"></div>
-  <video class="loop" id="ambient" muted playsinline loop preload="none" poster="media/installation-loop-poster.jpg" data-src="media/installation-loop-1080.mp4" data-src-hd="media/installation-loop-1440.mp4" aria-hidden="true"></video>
+  <video class="loop" id="ambient" muted playsinline loop preload="none" poster="media/installation-loop-poster.jpg" data-src="media/installation-loop-1080.mp4" data-src-hd="media/installation-loop-1440.mp4" data-src-portrait="media/installation-loop-portrait.mp4" aria-hidden="true"></video>
   <div class="vignette"></div><div class="grain"></div>
   <div class="center">
-    <a class="name" id="enter" href="design-study/" aria-label="Enter the Christina Quarles site"><span>Christina</span><span>Quarles</span></a>
-    <div class="enter">Enter<i></i></div>
+    <a class="name" id="enter" href="design-study/" aria-label="Enter the Christina Quarles site">
+      <span>Christina</span><span>Quarles</span>
+      <span class="enter">Enter here <i aria-hidden="true"></i></span>
+    </a>
   </div>
   <footer class="foot"><span>Unofficial design study · <a href="https://youtu.be/nESoKuttzB0" target="_blank" rel="noopener">Interview by Hauser &amp; Wirth ↗</a></span><button class="motion" type="button">Pause motion</button></footer>
 </main>
@@ -148,7 +151,7 @@
 <script>
   // Set this to the real main page of the site.
   const ENTER_URL = "design-study/";
-  const a = document.getElementById('enter'), fade = document.getElementById('fade');
+  const a = document.getElementById('enter');
   a.setAttribute('href', ENTER_URL);
   const bars = document.getElementById('bars'), peek = document.getElementById('peek');
   const warm = () => { peek.src = ENTER_URL; }; if (document.readyState === 'complete') warm(); else addEventListener('load', () => setTimeout(warm, 300));
@@ -156,27 +159,26 @@
   for (let k = 0; k < N; k++) { const i = document.createElement('i'); const c = Math.abs(k - (N - 1) / 2); i.style.setProperty('--d', Math.round(c * (420 / N) * 2)); bars.appendChild(i); }
   let going = false;
   a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduced.matches) return;
     e.preventDefault(); if (going) return; going = true;
     document.body.classList.add('leaving'); bars.classList.add('on');
     if (!peek.src) peek.src = ENTER_URL;
     setTimeout(() => peek.classList.add('show'), 1000);
     setTimeout(() => location.href = ENTER_URL, 2500);
   });
-  document.querySelector('.enter').addEventListener('click', () => a.click());
-  document.querySelector('.enter').style.cursor = 'pointer';
 
-  // Looping painting video (her paintings only): loads after first paint, respects reduced motion, can be paused.
+  // Load the installation loop after first paint and respect reduced motion.
   const stage = document.getElementById('stage'), ambient = document.getElementById('ambient'), motion = document.querySelector('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const portrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
   let paused = false;
   function ambience() {
     if (paused || reduced.matches) { ambient.pause(); return; }
-    if (!ambient.getAttribute('src')) {
-      // 1440p only where the screen needs it (big iPads, 1440p and 4K monitors); 1080p everywhere else.
-      const px = Math.max(screen.width, screen.height) * (devicePixelRatio || 1);
-      ambient.src = px > 2200 ? ambient.dataset.srcHd : ambient.dataset.src;
-    }
+    const px = Math.max(screen.width, screen.height) * (devicePixelRatio || 1);
+    const desktopSource = px > 2200 ? ambient.dataset.srcHd : ambient.dataset.src;
+    const source = portrait.matches ? ambient.dataset.srcPortrait : desktopSource;
+    ambient.poster = portrait.matches ? 'media/installation-loop-portrait.jpg' : 'media/installation-loop-poster.jpg';
+    if (ambient.getAttribute('src') !== source) ambient.src = source;
     ambient.play().catch(() => {
       // Some phones (Low Power Mode) refuse autoplay. The still keeps a slow pan, and the first tap starts the video.
       addEventListener('touchstart', () => { if (!paused) ambient.play().catch(() => {}); }, { once: true, passive: true });
@@ -185,6 +187,7 @@
   ambient.addEventListener('playing', () => stage.classList.add('video-on'));
   ambient.addEventListener('error', () => stage.classList.remove('video-on'));
   reduced.addEventListener('change', ambience);
+  portrait.addEventListener('change', ambience);
   motion.addEventListener('click', () => { paused = !paused; motion.textContent = paused ? 'Play motion' : 'Pause motion'; ambience(); });
   if (document.readyState === 'complete') ambience(); else addEventListener('load', ambience);
 </script>
