@@ -1,0 +1,91 @@
+/* One menu bar and notice bar for every inner page (gallery, CV & Archive, full CV, 404),
+   in the Dec 15 look: Arial, dark ink on the pale page. Loaded last on each page.
+   The landing page (/index.html) keeps its own design and does not load this file. */
+:root {
+  --paper: #f7f9fc;
+  --ink: #242720;
+  --muted-ink: #5d6058;
+  --line: #d5dbe5;
+  --tile: #edf1f7;
+  --ui: Arial, Helvetica, sans-serif;
+  --notice-h: 28px;
+  --head-h: 72px;
+}
+
+/* No sliding: links land in one step, and the page width stays put. */
+html { scroll-behavior: auto !important; scrollbar-gutter: stable; background: var(--paper); }
+body { font-family: var(--ui); color: var(--ink); background: var(--paper); }
+
+/* Notice bar: same text, size and height on every page. */
+body > .notice {
+  box-sizing: border-box; height: var(--notice-h); margin: 0; padding: 0 12px !important;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper) !important; color: var(--muted-ink) !important;
+  border-bottom: 1px solid var(--line);
+  font: 400 11px/1.4 var(--ui) !important; letter-spacing: .08em !important; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Menu bar: one height, font, size and colour everywhere. */
+header.sitehead {
+  box-sizing: border-box; position: sticky; top: 0; z-index: 40;
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px;
+  width: auto; height: var(--head-h); margin: 0; padding: 0 4.3%;
+  background: var(--paper); border-bottom: 1px solid var(--line); font-family: var(--ui);
+}
+header.sitehead .brand {
+  margin: 0; font: 400 22px/1 var(--ui); letter-spacing: -.03em;
+  color: var(--ink) !important; text-decoration: none; white-space: nowrap;
+}
+header.sitehead nav {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 26px;
+  margin: 0; padding: 0; font: 400 15px/1 var(--ui); letter-spacing: 0; text-transform: none;
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none; background: none; position: static;
+}
+header.sitehead nav::-webkit-scrollbar { display: none; }
+header.sitehead nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0;
+  font: inherit; color: var(--ink) !important; text-decoration: none; font-weight: 400;
+}
+header.sitehead nav a:hover,
+header.sitehead nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+
+/* iPad portrait and phones: name on top, menu underneath, same height on every page. */
+@media (max-width: 900px) {
+  :root { --head-h: 88px; }
+  header.sitehead { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding: 0 5%; }
+  header.sitehead .brand { font-size: 20px; line-height: 36px; }
+  header.sitehead nav { width: 100%; justify-content: flex-start; gap: 18px; font-size: 14px; }
+}
+
+/* Sections land just under the menu bar. */
+html { scroll-padding-top: calc(var(--notice-h) + var(--head-h) + 8px) !important; }
+
+/* Gallery exhibitions: shorter titles on one or two lines. */
+#exList .ex-caption h3 { margin: .3rem 0 .35rem; font: 400 clamp(18px, 1.5vw, 22px)/1.2 var(--ui) !important; letter-spacing: -.01em; }
+
+/* ---------- CV & Archive ---------- */
+.tile h3, .entry h3 { font-family: var(--ui) !important; }
+/* Each artwork whole on a light mat, never cut into a strip. */
+.tile .thumb, .entry .thumb { object-fit: contain !important; }
+
+/* Reference viewer: a full page under the menu, artwork first, details beside it (below on iPad and phone). */
+body.viewer-open { overflow: hidden; }
+body.viewer-open > .notice { display: none; }
+#referenceViewer {
+  top: var(--head-h) !important; left: 0 !important; right: 0 !important; width: auto !important;
+  z-index: 35 !important; border-left: 0 !important; box-shadow: none !important; font-family: var(--ui);
+}
+.reader-overview { max-width: 1200px !important; }
+.reader-overview.has-art { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.reader-art { margin: 0; background: var(--tile); display: grid; place-items: center; padding: clamp(10px, 1.5vw, 20px); }
+.reader-art[hidden] { display: none !important; }
+.reader-art img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; }
+@media (max-width: 960px) {
+  .reader-overview.has-art { display: block; }
+  .reader-art { margin-bottom: 22px; }
+  .reader-art img { max-height: 58vh; }
+}
+
+/* ---------- Full CV and 404 ---------- */
+body > .hero img { aspect-ratio: auto !important; height: auto; max-height: 70vh; object-fit: contain !important; }
