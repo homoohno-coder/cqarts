@@ -198,3 +198,16 @@ header.sitehead { padding-inline: 4.3% !important; }
 }
 /* About: the round portrait sits on the page colour, not a white square. */
 .artist-portrait img { border-radius: 50% !important; background: transparent !important; }
+
+/* ---------- Contact: fills the page, links readable at a glance ---------- */
+#contact { padding: clamp(48px, 7vw, 110px) 4.3% 36px !important; }
+body.focus-section #contact.active-section { min-height: calc(100svh - 8rem); display: flex; flex-direction: column; justify-content: space-between; }
+#contact .top { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(28px, 6vw, 96px); align-items: start; margin-bottom: clamp(48px, 8vw, 120px) !important; }
+#contact h2 { font: 500 clamp(56px, 8vw, 120px)/.9 var(--display) !important; letter-spacing: -.04em !important; }
+#contact .top > div { display: flex; flex-direction: column; }
+#contact .top .label { margin-bottom: 18px; }
+#contact .top a { display: block; margin: 0 !important; padding: 14px 0; border-top: 1px solid var(--line); font: 500 clamp(24px, 2.6vw, 38px)/1.15 var(--display) !important; text-decoration: none; }
+#contact .top a:last-child { border-bottom: 1px solid var(--line); }
+#contact .top a:hover { color: var(--muted-ink) !important; }
+#contact .fine { font: 400 12px/1.6 var(--ui) !important; color: var(--muted-ink) !important; opacity: 1 !important; }
+@media (max-width: 720px) { #contact .top { grid-template-columns: 1fr; } #contact .top a { font-size: 24px !important; } }
