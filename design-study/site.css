@@ -121,3 +121,20 @@ html, body, body > .notice, header.sitehead, .hero-works, .bio, #contact, body >
 .switch button:not(.on), .chips button:not(.on), .action:not(.primary) { border-color: var(--line) !important; color: var(--ink) !important; }
 /* Footers and fine print: one quiet style. */
 body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var(--muted-ink) !important; opacity: 1 !important; }
+
+/* ---------- Gallery: Exhibitions view ---------- */
+/* Each exhibition photo sits whole on the same light mat as the artworks, so every card lines up. */
+#exList .ex-cover {
+  display: grid !important; place-items: center; width: 100%;
+  height: auto !important; aspect-ratio: 4 / 3 !important;
+  padding: clamp(.45rem, 1.3vw, 1rem) !important; background: var(--tile) !important; border: 0;
+}
+#exList .ex-cover img {
+  width: 100% !important; height: 100% !important; max-height: none !important;
+  aspect-ratio: auto !important; object-fit: contain !important; object-position: center !important;
+}
+/* Captions line up with the photo edge, like the artwork captions. */
+#exList .exb { background: transparent !important; }
+#exList .ex-caption, #exList .ex-details { padding-inline: 0 !important; }
+#exList .ex-caption { padding-block: .75rem .25rem !important; }
+#exList .ex-caption p, #exList .ex-details summary, #exList .ex-views { font: 400 14px/1.45 var(--ui) !important; color: var(--muted-ink) !important; }
