@@ -180,3 +180,21 @@ body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var
 .bio .about-statement p { color: var(--muted-ink) !important; }
 .bio .about-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 !important; font: 400 15px/1.5 var(--ui) !important; letter-spacing: 0 !important; }
 .bio .about-links a { color: var(--ink) !important; text-underline-offset: 4px; }
+
+/* ---------- Dec 18 final audit ---------- */
+/* Menu bar lines up with the page content at every width. */
+header.sitehead { padding-inline: 4.3% !important; }
+/* Narrow phones (iPhone 375-393 px wide): the five menu links fit on one line without scrolling. */
+@media (max-width: 480px) {
+  header.sitehead nav { gap: clamp(10px, 3.2vw, 18px); font-size: clamp(12.5px, 3.6vw, 14px); }
+  body > .notice { font-size: 9.5px !important; letter-spacing: .03em !important; padding: 0 6px !important; }
+}
+/* Exhibitions: every cover the same shape, so titles and dates line up across each row. */
+#exList .ex-cover { aspect-ratio: 3 / 2 !important; overflow: hidden; }
+#exList .ex-cover img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; }
+/* Artwork titles use the same serif as every other title on the site. */
+#works .work .caption em, .feature-meta .caption em, #viewer #viewCap em {
+  font: italic 500 clamp(19px, 1.5vw, 22px)/1.2 var(--display) !important; color: var(--ink) !important;
+}
+/* About: the round portrait sits on the page colour, not a white square. */
+.artist-portrait img { border-radius: 50% !important; background: transparent !important; }
