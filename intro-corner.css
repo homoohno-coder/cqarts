@@ -50,3 +50,8 @@
   .stage .center { bottom: 3rem; }
   .center .name { font-size: clamp(2.4rem, 10vh, 4rem); }
 }
+
+/* Six menu links on narrow phones: tighter spacing so they fit on one line. */
+@media (max-width: 420px) {
+  .top nav { gap: 8px; font-size: 11px; }
+}
