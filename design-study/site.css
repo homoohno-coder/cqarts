@@ -232,3 +232,33 @@ body.focus-section #contact.active-section { min-height: calc(100svh - 8rem); di
 .teach-list .row a { color: var(--ink) !important; }
 .teach-list .note { margin: 24px 0 0; max-width: 640px; font: 400 17px/1.6 var(--ui); color: var(--ink); }
 @media (max-width: 600px) { .teach-list .row { grid-template-columns: 58px 1fr; gap: 14px; } }
+
+/* ---------- Contact form ---------- */
+#contact .contact-form { display: grid; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
+#contact .contact-form h3 { margin: 0; font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display) !important; color: var(--ink); }
+#contact .contact-form .label { margin-bottom: 0; }
+#contact .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#contact .contact-form label { display: grid; gap: 6px; font: 400 13px/1.3 var(--ui); color: var(--muted-ink); }
+#contact .contact-form input[type=text], #contact .contact-form input[type=email], #contact .contact-form select, #contact .contact-form textarea {
+  width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 0; background: #fff;
+  font: 400 17px/1.4 var(--ui); color: var(--ink); -webkit-appearance: none; appearance: none;
+}
+#contact .contact-form select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+#contact .contact-form textarea { resize: vertical; min-height: 140px; }
+#contact .contact-form input:focus, #contact .contact-form select:focus, #contact .contact-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+#contact .cf-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#contact .cf-check { min-height: 65px; }
+#contact .cf-human { display: inline-flex !important; grid-auto-flow: column; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: 400 15px/1 var(--ui) !important; color: var(--ink) !important; width: fit-content; }
+#contact .cf-human input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#contact .cf-box { width: 22px; height: 22px; border: 1.5px solid var(--muted-ink); display: inline-block; position: relative; box-sizing: border-box; }
+#contact .cf-human input:focus-visible + .cf-box { outline: 2px solid var(--ink); outline-offset: 2px; }
+#contact .cf-human.is-checking .cf-box { border-color: var(--line); border-top-color: var(--ink); border-radius: 50%; animation: cfspin .8s linear infinite; }
+#contact .cf-human.is-done .cf-box { border-color: var(--ink); background: var(--ink); }
+#contact .cf-human.is-done .cf-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@keyframes cfspin { to { transform: rotate(360deg); } }
+#contact .contact-form .action { justify-self: start; border: 0; cursor: pointer; font: 400 15px/1 var(--ui); padding: 15px 24px; }
+#contact .contact-form .action[disabled] { opacity: .6; cursor: wait; }
+#contact .cf-status { margin: 0; min-height: 1.4em; font: 400 16px/1.5 var(--ui); color: var(--ink); }
+#contact .cf-status[data-kind="error"] { color: #8a2b1f; }
+#contact .cf-privacy { margin: 0; font: 400 13px/1.5 var(--ui); color: var(--muted-ink); }
+@media (max-width: 600px) { #contact .cf-grid { grid-template-columns: 1fr; } }

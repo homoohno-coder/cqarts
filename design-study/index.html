@@ -92,6 +92,18 @@ dialog button{background:#f7f9fc}
 <section class="bio" id="about"><div><div class="label">The artist / Los Angeles</div><figure class="artist-portrait"><img src="../img/christina-quarles-portrait.jpg" alt="Portrait of Christina Quarles" loading="lazy"></figure></div><div><p>Christina Quarles</p><div class="about-block"><div class="label">Biography</div><p class="about-text">Christina Quarles (b. 1985, Chicago) lives and works in Los Angeles. She received an M.F.A. from the Yale School of Art in 2016 and holds a B.A. from Hampshire College. Quarles was a 2016 participant at the Skowhegan School for Painting and Sculpture. She was the inaugural recipient of the 2019 Pérez Art Museum Miami Prize and in 2017 she received the Rema Hort Mann Foundation Emerging Artist Grant. In 2021 Quarles joined the board of trustees of the Museum of Contemporary Art, Los Angeles.</p></div><div class="about-block about-statement"><div class="label">Artist statement</div><p>&quot;Legibility teeters on the edge of lack and excess—when we lack information about a thing, it is vague. However, as information accumulates, the risk for contradiction increases and legibility tips into ambiguity. As a Queer, cis-woman, born to a black father and a white mother, I engage with the world from a position that is multiply situated. My project is informed by my daily experience with ambiguity and seeks to dismantle assumptions of our fixed subjectivity through images that challenge the viewer to contend with the disorganized body in a state of excess.</p><p>In this work, contour lines, and the emphasis on both the surface and the edge of the frame are analogous to the edge of the body. For example, in my installation “It’s Gunna Be All Right, Cause Baby There Ain’t Nuthin’ Left,” what appears to be pictures hanging on the wall are in fact two-dimensional, painted trompe l&#x27;oeil illusions. Just as the edge of the canvases in this installation are illusory, so too are the boundaries that demarcate the self.</p><p>The contradiction of my Black ancestry coupled with my fair skin, results in my place always being my displace. Throughout my paintings, there are perspectival planes that both situate and fragment the bodies they bisect—location becomes dislocation. Fixed categories of identity can be used to marginalize but, paradoxically, can be used by the marginalized to gain visibility and political power. This paradox is the central focus of my practice.&quot;</p></div><div class="about-block"><div class="label">Representation</div><p class="about-links"><a href="https://www.hauserwirth.com/artists/33678-christina-quarles/" target="_blank" rel="noopener" class="under">Hauser &amp; Wirth</a><a href="https://www.pilarcorrias.com/artists/26-christina-quarles/" target="_blank" rel="noopener" class="under">Pilar Corrias, London</a><a href="cv-archive/" class="under">CV &amp; Archive</a></p></div></div></section>
 </main>
 <footer id="contact"><div class="top"><h2>Contact</h2><div>
+<form class="contact-form" id="contactForm" novalidate>
+<span class="label">Write to the studio</span><h3>Send a message</h3>
+<div class="cf-grid"><label>Name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+<label>Reason<select name="reason" required><option value="">Choose one</option><option value="general">General inquiry</option><option value="press">Press</option><option value="exhibitions">Exhibitions or loans</option><option value="teaching">Teaching or talks</option><option value="other">Other</option></select></label>
+<label>Message<textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea></label>
+<label class="cf-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<div class="cf-check" id="cfCheck"><label class="cf-human"><input type="checkbox" id="cfHuman"><span class="cf-box" aria-hidden="true"></span><span class="cf-human-text">Confirm you are human</span></label></div>
+<button type="submit" class="action primary" id="cfSend">Send message</button>
+<p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+<p class="cf-privacy">Your message goes only to the studio. The studio’s address is not shown on this site.</p>
+</form>
 <div class="gallery-card"><span class="label">Los Angeles</span><h3>Hauser &amp; Wirth</h3><p>901 East 3rd Street<br>Los Angeles, CA 90013</p><p><a href="tel:+12139431620">+1 213 943 1620</a><br><a href="mailto:losangeles@hauserwirth.com">losangeles@hauserwirth.com</a></p><p><a class="web" href="https://www.hauserwirth.com/artists/33678-christina-quarles/" target="_blank" rel="noopener">hauserwirth.com</a></p></div>
 <div class="gallery-card"><span class="label">London</span><h3>Pilar Corrias</h3><p>51 Conduit Street<br>London W1S 2YT</p><p><a href="tel:+442073237000">+44 (0)20 7323 7000</a><br>General: <a href="mailto:info@pilarcorrias.com">info@pilarcorrias.com</a><br>Sales: <a href="mailto:sales@pilarcorrias.com">sales@pilarcorrias.com</a><br>Press: <a href="mailto:press@pilarcorrias.com">press@pilarcorrias.com</a></p><p><a class="web" href="https://www.pilarcorrias.com/artists/26-christina-quarles/" target="_blank" rel="noopener">pilarcorrias.com</a></p></div>
 <div class="contact-links"><span class="label">More</span><a href="https://christinaquarles.com/" target="_blank" rel="noopener">Artist’s official website</a><a href="teaching/">Teaching</a><a href="cv-archive/">CV &amp; Archive</a></div>
@@ -306,4 +318,61 @@ render();
   if (works) new MutationObserver(scan).observe(works, { childList: true, subtree: true });
   scan();
 })();
-</script></body></html>
+</script><script id="contact-form-js">
+/* Contact form. To send for real, deploy contact-worker/ and fill in both values below.
+   With either value empty the form runs as a demo: it checks the fields and the human step,
+   shows the thank-you, and sends nothing. */
+const CONTACT_CONFIG = {
+  endpoint: "",          // TODO: e.g. "https://cqarts-contact.mymacguy.us"
+  turnstileSiteKey: ""   // TODO: Cloudflare Turnstile site key for cqarts.mymacguy.us
+};
+(function(){
+  const form = document.getElementById('contactForm'); if (!form) return;
+  const status = document.getElementById('cfStatus'), send = document.getElementById('cfSend');
+  const live = !!(CONTACT_CONFIG.endpoint && CONTACT_CONFIG.turnstileSiteKey);
+  const say = (t, kind) => { status.textContent = t; status.dataset.kind = kind || ''; };
+  let widget = null, token = '';
+  if (live) {
+    const box = document.getElementById('cfCheck'); box.innerHTML = '<div id="cfTurnstile"></div>';
+    window.cfTurnstileReady = () => { widget = turnstile.render('#cfTurnstile', { sitekey: CONTACT_CONFIG.turnstileSiteKey, theme: 'light', callback: t => { token = t; }, 'expired-callback': () => { token = ''; } }); };
+    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=cfTurnstileReady'; s.async = true; s.defer = true; document.head.appendChild(s);
+  } else {
+    const human = document.getElementById('cfHuman'), wrap = human.closest('.cf-human');
+    human.addEventListener('change', () => {
+      if (!human.checked) { wrap.classList.remove('is-checking','is-done'); wrap.querySelector('.cf-human-text').textContent = 'Confirm you are human'; return; }
+      wrap.classList.add('is-checking'); human.disabled = true;
+      setTimeout(() => { wrap.classList.remove('is-checking'); wrap.classList.add('is-done'); wrap.querySelector('.cf-human-text').textContent = 'Verified'; human.disabled = false; }, 900);
+    });
+  }
+  function check(d){
+    if (!d.name || d.name.length > 100) return 'Please enter your name.';
+    if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(d.email)) return 'Please enter a valid email address.';
+    if (!d.reason) return 'Please choose a reason.';
+    if (d.message.length < 10) return 'Please write a little more in your message.';
+    return '';
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const d = { name: String(f.get('name')||'').trim(), email: String(f.get('email')||'').trim(), reason: String(f.get('reason')||''), message: String(f.get('message')||'').trim(), website: String(f.get('website')||'') };
+    const err = check(d); if (err) { say(err, 'error'); return; }
+    if (live ? !token : !document.querySelector('.cf-human.is-done')) { say('Please complete the human check.', 'error'); return; }
+    send.disabled = true; say('Sending…');
+    try {
+      if (live) {
+        const r = await fetch(CONTACT_CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, token }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || 'Your message could not be sent just now. Please try again later.');
+      } else {
+        await new Promise(r => setTimeout(r, 700));
+      }
+      form.reset(); token = '';
+      if (live && widget !== null) turnstile.reset(widget);
+      const w = document.querySelector('.cf-human'); if (w) { w.classList.remove('is-done'); w.querySelector('.cf-human-text').textContent = 'Confirm you are human'; }
+      say('Thank you. Your message has been sent to the studio.', 'ok');
+    } catch (x) { say(x.message, 'error'); }
+    finally { send.disabled = false; }
+  });
+})();
+</script>
+</body></html>
