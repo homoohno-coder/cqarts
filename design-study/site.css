@@ -159,7 +159,7 @@ body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var
 /* Exhibitions: each photo at its own shape, no mat, so the picture is as large as the card. */
 #exList .ex-cover { aspect-ratio: auto !important; padding: 0 !important; background: transparent !important; display: block !important; }
 #exList .ex-cover img { height: auto !important; width: 100% !important; }
-/* Two works across on desktop and iPad, one across on phones, so each picture is large. */
-#works .mason:not(.list) { display: grid !important; columns: auto !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-@media (max-width: 720px) { #works .mason:not(.list) { grid-template-columns: minmax(0, 1fr) !important; } }
+/* Dynamic columns: as many large works as fit at about 460px or wider each,
+   so phones show one, iPads and laptops two, and very wide screens three or more. */
+#works .mason:not(.list) { display: grid !important; columns: auto !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)) !important; }
 #works .mason:not(.list) .work { margin: 0 !important; grid-column: auto !important; }
