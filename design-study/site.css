@@ -143,3 +143,23 @@ body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var
 
 /* Serif titles elsewhere on the gallery: About statement and the reference viewer. */
 .bio p:first-child, .reader-title, .reader-heading { font-family: var(--display) !important; font-weight: 500 !important; color: var(--ink) !important; }
+
+/* ---------- All works: larger art, no empty frames ---------- */
+/* Each work fills its column at its own shape: no light mat, no fixed slot, tighter gaps. */
+#works .mason:not(.list) { gap: clamp(28px, 3vw, 44px) clamp(14px, 1.6vw, 24px) !important; align-items: start; }
+#works .work button, .mason .work button {
+  display: block !important; aspect-ratio: auto !important; padding: 0 !important;
+  background: transparent !important; border: 0 !important; width: 100%;
+}
+#works .work button > img, .mason .work button > img { width: 100% !important; height: auto !important; object-fit: contain; }
+#works .work .art-fit { display: block; width: 100%; height: auto; container-type: normal; }
+#works .work .art-window { width: 100% !important; }
+#works .work .caption { padding-top: .6rem; }
+
+/* Exhibitions: each photo at its own shape, no mat, so the picture is as large as the card. */
+#exList .ex-cover { aspect-ratio: auto !important; padding: 0 !important; background: transparent !important; display: block !important; }
+#exList .ex-cover img { height: auto !important; width: 100% !important; }
+/* Two works across on desktop and iPad, one across on phones, so each picture is large. */
+#works .mason:not(.list) { display: grid !important; columns: auto !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (max-width: 720px) { #works .mason:not(.list) { grid-template-columns: minmax(0, 1fr) !important; } }
+#works .mason:not(.list) .work { margin: 0 !important; grid-column: auto !important; }
