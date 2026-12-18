@@ -161,9 +161,9 @@ body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var
 #exList .ex-cover img { height: auto !important; width: 100% !important; }
 /* Even rows that fill the page: works in a row share one height, and each takes width in
    proportion to its own shape, so a wide piece next to a tall one leaves no empty block.
-   Row height follows the screen; phones show one work per row. */
+   Row height grows with the screen width, so even very wide or zoomed-out windows show about two or three works per row; phones show one. */
 #works .mason:not(.list) {
-  --row-h: clamp(260px, 30vw, 520px);
+  --row-h: max(240px, 28vw);
   display: flex !important; flex-wrap: wrap; columns: auto !important;
   gap: clamp(24px, 2.6vw, 40px) clamp(12px, 1.4vw, 20px) !important;
 }
