@@ -1,0 +1,18 @@
+# Contact form sender for cqarts.mymacguy.us. See README.md for setup.
+name = "cqarts-contact"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# The form posts here. Deploying creates this hostname on the mymacguy.us zone.
+routes = [{ pattern = "cqarts-contact.mymacguy.us", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGIN = "https://cqarts.mymacguy.us"
+# Sender address. It must be on a domain that has Cloudflare Email Routing turned on.
+FROM_EMAIL = "contact-form@mymacguy.us"
+
+# Cloudflare Email Routing send binding. Mail can only go to a verified destination address.
+[[send_email]]
+name = "CONTACT_EMAIL"
+
+# Secrets (not in this file): TO_EMAIL and TURNSTILE_SECRET. Set them with `wrangler secret put`.

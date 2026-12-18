@@ -186,7 +186,6 @@ body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var
 header.sitehead { padding-inline: 4.3% !important; }
 /* Narrow phones (iPhone 375-393 px wide): the five menu links fit on one line without scrolling. */
 @media (max-width: 480px) {
-  header.sitehead nav { gap: clamp(10px, 3.2vw, 18px); font-size: clamp(12.5px, 3.6vw, 14px); }
   body > .notice { font-size: 9.5px !important; letter-spacing: .03em !important; padding: 0 6px !important; }
 }
 /* Exhibitions: every cover the same shape, so titles and dates line up across each row. */
@@ -198,3 +197,71 @@ header.sitehead { padding-inline: 4.3% !important; }
 }
 /* About: the round portrait sits on the page colour, not a white square. */
 .artist-portrait img { border-radius: 50% !important; background: transparent !important; }
+
+/* ---------- Contact: full details for each gallery, fills the page ---------- */
+#contact { padding: clamp(48px, 7vw, 110px) 4.3% 36px !important; }
+body.focus-section #contact.active-section { min-height: calc(100svh - 8rem); display: flex; flex-direction: column; justify-content: space-between; }
+#contact .top { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(28px, 6vw, 96px); align-items: start; margin-bottom: clamp(48px, 8vw, 120px) !important; }
+#contact h2 { font: 500 clamp(56px, 8vw, 120px)/.9 var(--display) !important; letter-spacing: -.04em !important; }
+#contact .top > div { display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 44px); }
+#contact .label { display: block; margin-bottom: 10px; }
+#contact .gallery-card { border-top: 1px solid var(--line); padding-top: 20px; }
+#contact .gallery-card h3 { margin: 0 0 14px; font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display) !important; color: var(--ink); }
+#contact .gallery-card p { margin: 0 0 12px; font: 400 clamp(17px, 1.3vw, 19px)/1.55 var(--ui); color: var(--ink); }
+#contact .gallery-card a { display: inline; margin: 0 !important; font: inherit !important; color: var(--ink) !important; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+#contact .gallery-card a:hover { text-decoration-color: var(--ink); }
+#contact .contact-links { border-top: 1px solid var(--line); padding-top: 20px; }
+#contact .contact-links a { display: block; margin: 0 !important; padding: 12px 0; border-bottom: 1px solid var(--line); font: 500 clamp(22px, 2.2vw, 30px)/1.15 var(--display) !important; text-decoration: none; }
+#contact .contact-links a:hover { color: var(--muted-ink) !important; }
+#contact .fine { font: 400 12px/1.6 var(--ui) !important; color: var(--muted-ink) !important; opacity: 1 !important; }
+@media (max-width: 720px) { #contact .top { grid-template-columns: 1fr; } }
+
+/* ---------- Six menu links: phones wrap the menu onto two short lines instead of scrolling ---------- */
+@media (max-width: 480px) {
+  :root { --head-h: 112px; }
+  header.sitehead nav { flex-wrap: wrap; column-gap: 16px; row-gap: 0; font-size: 14px; overflow: visible; }
+  header.sitehead nav a { min-height: 34px; }
+}
+
+/* ---------- Teaching page ---------- */
+.teach-list { padding: 0 4.3% 56px; }
+.teach-list .row { display: grid; grid-template-columns: 80px 1fr; gap: 20px; border-bottom: 1px solid var(--line); padding: 20px 0; align-items: baseline; }
+.teach-list .row .year { font: 400 12px/1.4 var(--ui); color: var(--muted-ink); }
+.teach-list .row h3 { margin: 0; font: 500 clamp(21px, 1.7vw, 26px)/1.2 var(--display) !important; color: var(--ink); }
+.teach-list .row p { margin: 6px 0 0; font: 400 15px/1.5 var(--ui); color: var(--muted-ink); }
+.teach-list .row a { color: var(--ink) !important; }
+.teach-list .note { margin: 24px 0 0; max-width: 640px; font: 400 17px/1.6 var(--ui); color: var(--ink); }
+@media (max-width: 600px) { .teach-list .row { grid-template-columns: 58px 1fr; gap: 14px; } }
+
+/* ---------- Contact form ---------- */
+#contact .contact-form { display: grid; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
+#contact .contact-form h3 { margin: 0; font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display) !important; color: var(--ink); }
+#contact .contact-form .label { margin-bottom: 0; }
+#contact .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#contact .contact-form label { display: grid; gap: 6px; font: 400 13px/1.3 var(--ui); color: var(--muted-ink); }
+#contact .contact-form input[type=text], #contact .contact-form input[type=email], #contact .contact-form select, #contact .contact-form textarea {
+  width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 0; background: #fff;
+  font: 400 17px/1.4 var(--ui); color: var(--ink); -webkit-appearance: none; appearance: none;
+}
+#contact .contact-form select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+#contact .contact-form textarea { resize: vertical; min-height: 140px; }
+#contact .contact-form input:focus, #contact .contact-form select:focus, #contact .contact-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+#contact .cf-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#contact .cf-check { min-height: 65px; }
+#contact .cf-human { display: inline-flex !important; grid-auto-flow: column; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: 400 15px/1 var(--ui) !important; color: var(--ink) !important; width: fit-content; }
+#contact .cf-human input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#contact .cf-box { width: 22px; height: 22px; border: 1.5px solid var(--muted-ink); display: inline-block; position: relative; box-sizing: border-box; }
+#contact .cf-human input:focus-visible + .cf-box { outline: 2px solid var(--ink); outline-offset: 2px; }
+#contact .cf-human.is-checking .cf-box { border-color: var(--line); border-top-color: var(--ink); border-radius: 50%; animation: cfspin .8s linear infinite; }
+#contact .cf-human.is-done .cf-box { border-color: var(--ink); background: var(--ink); }
+#contact .cf-human.is-done .cf-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@keyframes cfspin { to { transform: rotate(360deg); } }
+#contact .contact-form .action { justify-self: start; border: 0; cursor: pointer; font: 400 15px/1 var(--ui); padding: 15px 24px; }
+#contact .contact-form .action[disabled] { opacity: .6; cursor: wait; }
+#contact .cf-status { margin: 0; min-height: 1.4em; font: 400 16px/1.5 var(--ui); color: var(--ink); }
+#contact .cf-status[data-kind="error"] { color: #8a2b1f; }
+#contact .cf-privacy { margin: 0; font: 400 13px/1.5 var(--ui); color: var(--muted-ink); }
+@media (max-width: 600px) { #contact .cf-grid { grid-template-columns: 1fr; } }
+
+/* Full CV: quiet site credit at the bottom. */
+body > footer.site-credit { padding: 32px 4.3% 40px; border-top: 1px solid var(--line); margin-top: 48px; background: var(--paper); }
