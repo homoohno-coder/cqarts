@@ -74,7 +74,7 @@ dialog button{background:#f7f9fc}
 <style id="editorial-unification">
 :root{color-scheme:light only;--paper:#f7f9fc;--ink:#242720}body{font-family:Arial,Helvetica,sans-serif;color:var(--ink)}a,a:visited{color:inherit}header.sitehead{background:var(--paper);color:var(--ink)}header.sitehead nav a,header.sitehead .brand{color:var(--ink)!important;font-weight:400}html{scroll-padding-top:110px}section[id],footer[id]{scroll-margin-top:20px}.chips{position:static}section{padding-block:48px}.bio{background:transparent;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);align-items:start;min-height:65vh;border-top:1px solid var(--line)}.bio p{font:400 clamp(24px,3vw,38px)/1.2 Arial,Helvetica,sans-serif;letter-spacing:-.04em}.bio small{display:block;font:400 17px/1.7 Arial,Helvetica,sans-serif}.artist-portrait{margin:14px 0 0}.artist-portrait img{width:100%;max-width:330px;height:auto;object-fit:contain;border-radius:0}footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--line);padding-block:40px}footer .top{margin-bottom:35px}footer h2{font-size:36px}footer a{color:var(--ink)!important}.ex-cover img{width:100%!important;height:auto!important;max-height:70vh;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important}.ex-cover{height:auto!important;aspect-ratio:auto!important}.mason img,.feature img,.strip img,dialog img{filter:none!important;mix-blend-mode:normal!important} .art-window{--photo-width:100%;--photo-left:0%;--photo-top:0%}body.focus-section main>section:not(.active-section){display:none}body.focus-section footer:not(.active-section){display:none}body.focus-section footer.active-section{min-height:60vh}body.focus-section .bio.active-section{padding-top:48px} @media(max-width:720px){html{scroll-padding-top:125px}.bio{grid-template-columns:1fr;min-height:auto}.bio small{font-size:16px}section{padding-block:32px}header.sitehead nav{gap:15px}}
 </style>
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 </head><body>
 <div class="notice">CHRISTINA QUARLES · UNOFFICIAL DESIGN STUDY · NOT THE ARTIST'S OFFICIAL SITE</div>
 <header class="sitehead"><a class="brand" href="/">Christina Quarles</a><nav aria-label="Main menu"><a href="/design-study/#works">Gallery</a><a href="/design-study/#exhibitions">Exhibitions</a><a href="/design-study/#about">About</a><a href="/design-study/cv-archive/">CV &amp; Archive</a><a href="/design-study/#contact">Contact</a></nav></header>
@@ -282,4 +282,24 @@ render();
 </script>
 <script>
 (()=>{const ids=['works','exhibitions','about','contact'];function route(){const id=location.hash.slice(1),active=ids.includes(id);document.body.classList.toggle('focus-section',active);document.querySelectorAll('main>section,footer').forEach(el=>el.classList.toggle('active-section',active&&el.id===id));if(active){requestAnimationFrame(()=>window.scrollTo(0,0));}document.querySelectorAll('header nav a').forEach(a=>{if(active&&a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}addEventListener('hashchange',route);route();})();
+</script>
+<script>
+// All works: give every tile its artwork's shape (--r = width / height), so each row can be one even height.
+(() => {
+  const ratioOf = img => {
+    const win = img.closest('.art-window');
+    const r = win && parseFloat(getComputedStyle(win).getPropertyValue('--art-ratio'));
+    return r > 0 ? r : (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0);
+  };
+  const mark = img => {
+    const work = img.closest('#works .work');
+    if (!work) return;
+    requestAnimationFrame(() => { const r = ratioOf(img); if (r) work.style.setProperty('--r', r.toFixed(4)); });
+  };
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') mark(e.target); }, true);
+  const scan = () => document.querySelectorAll('#works .work img').forEach(img => { if (img.complete && img.naturalWidth) mark(img); });
+  const works = document.getElementById('works');
+  if (works) new MutationObserver(scan).observe(works, { childList: true, subtree: true });
+  scan();
+})();
 </script></body></html>

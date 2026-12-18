@@ -159,7 +159,14 @@ body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var
 /* Exhibitions: each photo at its own shape, no mat, so the picture is as large as the card. */
 #exList .ex-cover { aspect-ratio: auto !important; padding: 0 !important; background: transparent !important; display: block !important; }
 #exList .ex-cover img { height: auto !important; width: 100% !important; }
-/* Dynamic columns: as many large works as fit at about 460px or wider each,
-   so phones show one, iPads and laptops two, and very wide screens three or more. */
-#works .mason:not(.list) { display: grid !important; columns: auto !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)) !important; }
-#works .mason:not(.list) .work { margin: 0 !important; grid-column: auto !important; }
+/* Even rows that fill the page: works in a row share one height, and each takes width in
+   proportion to its own shape, so a wide piece next to a tall one leaves no empty block.
+   Row height follows the screen; phones show one work per row. */
+#works .mason:not(.list) {
+  --row-h: clamp(260px, 30vw, 520px);
+  display: flex !important; flex-wrap: wrap; columns: auto !important;
+  gap: clamp(24px, 2.6vw, 40px) clamp(12px, 1.4vw, 20px) !important;
+}
+#works .mason:not(.list) .work { flex: var(--r, 1) 1 calc(var(--r, 1) * var(--row-h)); min-width: 0; margin: 0 !important; }
+#works .mason:not(.list)::after { content: ""; flex: 999 1 0; }
+@media (max-width: 720px) { #works .mason:not(.list) .work { flex-basis: 100%; } }
