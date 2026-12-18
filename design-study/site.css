@@ -5,7 +5,7 @@
   --paper: #f7f9fc;
   --ink: #242720;
   --muted-ink: #5d6058;
-  --line: #d5dbe5;
+  --line: #cbd4e2;
   --tile: #edf1f7;
   --ui: Arial, Helvetica, sans-serif;
   --notice-h: 28px;
@@ -89,3 +89,35 @@ body.viewer-open > .notice { display: none; }
 
 /* ---------- Full CV and 404 ---------- */
 body > .hero img { aspect-ratio: auto !important; height: auto; max-height: 70vh; object-fit: contain !important; }
+
+/* ---------- One type scale and one palette on every inner page ---------- */
+/* Page backgrounds: the same pale page everywhere (the gallery used pure white in places). */
+html, body, body > .notice, header.sitehead, .hero-works, .bio, #contact, body > footer, #viewer, #viewer::backdrop, #works .chips {
+  background: var(--paper) !important;
+}
+/* Page titles: All works, CV & Archive, the full CV and 404 share one size. */
+#works .section-head h1, main > .hero h1, body > .hero h1, body > main > h1 {
+  margin: 0; font: 400 clamp(34px, 4.6vw, 64px)/1 var(--ui) !important;
+  letter-spacing: -.05em; color: var(--ink) !important;
+}
+/* Section titles: Exhibitions, Contact, Collections, Press, Complete CV, CV sections and gallery years. */
+.section-head h2, .head h2, #contact h2, body > footer h2, #works .year h3, body > main > section > h2 {
+  margin: 0; font: 400 clamp(26px, 3.2vw, 40px)/1.05 var(--ui) !important;
+  letter-spacing: -.04em; color: var(--ink) !important; text-transform: none;
+}
+/* Item titles: exhibitions, archive entries and tiles. */
+#exList .ex-caption h3, #exList .ex-caption h3 a, .entry h3, .tile h3 {
+  font: 400 clamp(18px, 1.5vw, 22px)/1.2 var(--ui) !important; letter-spacing: -.01em; color: var(--ink) !important;
+}
+/* Small labels: one style. */
+.label, .kicker, .head span, .section-head .label, .ex-year, .meta {
+  font: 400 11px/1.4 var(--ui) !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--muted-ink) !important;
+}
+/* No blue accents: links, buttons and the year filter use the page ink. */
+.works-link, #contact a, body > footer a, .ex-caption a, .under { color: var(--ink) !important; }
+.switch .on, .chips .on, .action.primary {
+  background: var(--ink) !important; border-color: var(--ink) !important; color: var(--paper) !important;
+}
+.switch button:not(.on), .chips button:not(.on), .action:not(.primary) { border-color: var(--line) !important; color: var(--ink) !important; }
+/* Footers and fine print: one quiet style. */
+body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var(--muted-ink) !important; opacity: 1 !important; }
