@@ -170,3 +170,13 @@ body > footer .fine, .foot { font: 400 11px/1.6 var(--ui) !important; color: var
 #works .mason:not(.list) .work { flex: var(--r, 1) 1 calc(var(--r, 1) * var(--row-h)); min-width: 0; margin: 0 !important; }
 #works .mason:not(.list)::after { content: ""; flex: 999 1 0; }
 @media (max-width: 720px) { #works .mason:not(.list) .work { flex-basis: 100%; } }
+
+/* ---------- About: biography, statement and representation ---------- */
+.bio .about-block { margin-top: clamp(22px, 2.6vw, 34px); max-width: 44rem; }
+.bio .about-block .label { display: block; margin-bottom: 10px; }
+.bio .about-text, .bio .about-statement p {
+  font: 400 16px/1.65 var(--ui) !important; letter-spacing: 0 !important; color: var(--ink) !important; margin: 0 0 12px !important;
+}
+.bio .about-statement p { color: var(--muted-ink) !important; }
+.bio .about-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 !important; font: 400 15px/1.5 var(--ui) !important; letter-spacing: 0 !important; }
+.bio .about-links a { color: var(--ink) !important; text-underline-offset: 4px; }
